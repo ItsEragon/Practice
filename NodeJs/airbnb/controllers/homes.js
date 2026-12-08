@@ -1,14 +1,18 @@
+// Local Modules
+const Home = require("../models/home");
+
 exports.getAddHome = (req, res, next) => {
   res.render("addHome", { pageTitle: "airbnb | Add Home" });
 };
 
 exports.postAddHome = (req, res, next) => {
-  console.log("Registration successful for:", req.body);
-  registeredHomes.push(req.body);
+  const { houseName, price, location, rating, photoUrl } = req.body;
+  const home = new Home(houseName, price, location, rating, photoUrl);
+  home.save();
   res.render("homeAdded", { pageTitle: "Home Added Successfully" });
 };
 
 exports.getHomes = (req, res, next) => {
-  console.log(registeredHomes);
+  const registeredHomes = Home.fetchAll();
   res.render("home", { registeredHomes, pageTitle: "airbnb | Home" });
 };
