@@ -1,26 +1,77 @@
 <%- include('partials/head') %>
-  </head>
-  <body class="flex items-center justify-center flex-col">
-    <header class="mt-10 px-20 py-6 rounded-xl shadow-lg">
-      <h1 class="text-4xl font-semibold text-green-700 text-center">
-        Here are our registered homes:
-      </h1>
+    <main class="mx-auto w-full max-w-6xl flex-1 px-6 pb-24">
+      <section class="rise pt-8 md:pt-16">
+        <h1
+          class="max-w-2xl font-display text-5xl leading-[0.95] tracking-tight sm:text-6xl md:text-7xl"
+        >
+          Homes on the register
+        </h1>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-muted">
+          <% if (registeredHomes.length) { %>
+            <%= registeredHomes.length %> <%= registeredHomes.length === 1 ? "home" : "homes" %> listed so far, each one added by a host.
+          <% } else { %>
+            No homes listed yet. The first one you add starts the register.
+          <% } %>
+        </p>
+      </section>
 
-      <ul>
-        <% registeredHomes.forEach(home => { %>
-          <li>
-            <%= home.houseName %>
-          </li>
+      <section class="mt-16 md:mt-24">
+        <% if (registeredHomes.length) { %>
+          <ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <% registeredHomes.forEach(home => { %>
+              <li class="rise rise-2 group">
+                <% if (home.photo) { %>
+                  <div class="aspect-[4/3] overflow-hidden bg-surface">
+                    <img
+                      src="<%= home.photo %>"
+                      alt="<%= home.houseName %>"
+                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                <% } else { %>
+                  <div class="aspect-[4/3] bg-surface"></div>
+                <% } %>
 
-        <% }) %>
-      </ul>
-    </header>
-    <main class="mt-10 text-center">
-      <a
-        class="border rounded-xl px-4 py-0.5 bg-orange-600 text-white text-2xl"
-        href="/host/add-home"
-        >Add Home</a
-      >
+                <div class="mt-4 flex items-baseline justify-between gap-4">
+                  <h2 class="font-display text-2xl tracking-tight">
+                    <%= home.houseName %>
+                  </h2>
+                  <% if (home.rating) { %>
+                    <span class="whitespace-nowrap text-sm">
+                      <span class="text-muted">★</span> <%= home.rating %>
+                    </span>
+                  <% } %>
+                </div>
+
+                <p class="mt-1 text-sm text-muted"><%= home.location %></p>
+                <p class="mt-3 text-lg">
+                  <%= home.price %>
+                  <span class="text-sm text-muted">/ night</span>
+                </p>
+              </li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <div class="rise rise-2 bg-surface px-6 py-16 sm:px-10">
+            <p class="font-display text-3xl tracking-tight sm:text-4xl">
+              Nothing here yet
+            </p>
+            <p class="mt-3 max-w-md text-lg leading-relaxed text-muted">
+              Add your home and it takes the first line.
+            </p>
+          </div>
+        <% } %>
+      </section>
+
+      <section class="mt-16 bg-ink px-6 py-16 text-paper sm:px-10 md:mt-24 md:py-24">
+        <p class="max-w-xl font-display text-3xl leading-tight tracking-tight sm:text-4xl">
+          Your home could be the next name on the list.
+        </p>
+        <a
+          href="/host/add-home"
+          class="mt-8 inline-flex bg-accent px-8 py-4 text-base font-medium text-white transition-colors hover:bg-paper hover:text-ink"
+          >Add your home</a
+        >
+      </section>
     </main>
-  </body>
-</html>
+<%- include('partials/foot') %>

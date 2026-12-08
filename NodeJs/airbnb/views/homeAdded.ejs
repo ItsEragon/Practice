@@ -1,11 +1,21 @@
 <%- include('partials/head') %>
-  </head>
-  <body>
-    <header>
-      <h1>Home Registered Successfully</h1>
-    </header>
-    <main>
-      <a href="/">Go to Home</a>
+    <main
+      class="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 py-24 text-center"
+    >
+      <div class="rise">
+        <h1
+          class="font-display text-5xl leading-[0.95] tracking-tight sm:text-7xl"
+        >
+          Home added
+        </h1>
+        <p class="mt-6 text-lg text-muted">
+          It is on the register now. You will find it on the home page.
+        </p>
+        <a
+          href="/"
+          class="mt-10 inline-flex bg-ink px-8 py-4 text-base font-medium text-paper transition-colors hover:bg-accent hover:text-white"
+          >Back to all homes</a
+        >
+      </div>
     </main>
-  </body>
-</html>
+<%- include('partials/foot') %>
